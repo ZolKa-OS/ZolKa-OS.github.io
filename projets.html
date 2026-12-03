@@ -39,7 +39,7 @@
     async function loadProjects() {
       const grid = document.getElementById('projects-grid');
       try {
-        const res = await fetch('https://api.github.com/orgs/ZolKa-OS/repos?sort=updated&per_page=30');
+        const res = await fetch('https://api.github.com/users/ZolKa-OS/repos?sort=updated&per_page=30');
         const repos = await res.json();
         if (!Array.isArray(repos) || repos.length === 0) {
           grid.innerHTML = '<p class="loading">Aucun projet public pour l\'instant.</p>';

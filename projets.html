@@ -56,8 +56,7 @@
             </div>
           </a>
         `).join('');
-        // Re-observer les nouvelles cartes
-        document.querySelectorAll('.reveal:not(.visible)').forEach(el => revealObserver.observe(el));
+
       } catch {
         grid.innerHTML = '<p class="loading">Impossible de charger les projets.</p>';
       }

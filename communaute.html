@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Communauté — ZolKa-OS</title>
+  <link rel="icon" href="assets/logo.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px; margin: 40px 0;
+    }
+    .feature-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 24px;
+    }
+    .feature-card .icon { font-size: 2rem; margin-bottom: 12px; }
+    .feature-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 6px; }
+    .feature-card p { color: var(--muted); font-size: 13px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <img src="assets/logo.jpg" alt="ZolKa" />
+      ZolKa Space
+    </a>
+    <div class="nav-links">
+      <a href="projets.html">Projets</a>
+      <a href="communaute.html" class="active">Communauté</a>
+      <a href="apropos.html">À propos</a>
+    </div>
+  </nav>
+
+  <div class="page">
+    <div class="page-title reveal">Communauté</div>
+    <div class="page-sub reveal">Un endroit pour échanger, contribuer et suivre les projets en direct</div>
+
+    <div class="features">
+      <div class="feature-card reveal"><div class="icon">📣</div><h3>Annonces</h3><p>Sois le premier informé des nouvelles releases et mises à jour.</p></div>
+      <div class="feature-card reveal"><div class="icon">💬</div><h3>Discussion</h3><p>Échange avec d'autres devs, partage tes idées et donne ton avis.</p></div>
+      <div class="feature-card reveal"><div class="icon">🛠️</div><h3>Support</h3><p>Ouvre un ticket pour obtenir de l'aide sur les projets ZolKa-OS.</p></div>
+      <div class="feature-card reveal"><div class="icon">🧪</div><h3>Bêta-test</h3><p>Accède aux previews en avant-première et teste les nouvelles fonctionnalités.</p></div>
+    </div>
+
+    <div class="discord-card reveal">
+      <div>
+        <h2>Rejoins le Discord ZolKa-OS</h2>
+        <p>Une communauté de devs passionnés. Annonces, discussions, support et bien plus.</p>
+      </div>
+      <a href="https://discord.gg/HtSVxA2Grn" target="_blank" class="btn-discord">💬 Rejoindre</a>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2026 ZolKa-OS</span>
+    <div style="display:flex;gap:24px">
+      <a href="https://github.com/ZolKa-OS" target="_blank">GitHub</a>
+      <a href="https://discord.gg/HtSVxA2Grn" target="_blank">Discord</a>
+    </div>
+  </footer>
+
+  <script src="assets/main.js"></script>
+</body>
+</html>

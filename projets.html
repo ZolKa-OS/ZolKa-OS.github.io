@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projets — ZolKa-OS</title>
+  <link rel="icon" href="assets/logo.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <img src="assets/logo.jpg" alt="ZolKa" />
+      ZolKa Space
+    </a>
+    <div class="nav-links">
+      <a href="projets.html" class="active">Projets</a>
+      <a href="apropos.html">À propos</a>
+    </div>
+  </nav>
+
+  <div class="page">
+    <div class="page-title reveal">Projets</div>
+    <div class="page-sub reveal">Tous les repos publics de ZolKa-OS, triés par activité récente</div>
+    <div id="projects-grid"><p class="loading">Chargement...</p></div>
+  </div>
+
+  <footer>
+    <span>© 2026 ZolKa-OS</span>
+    <div style="display:flex;gap:24px">
+      <a href="https://github.com/ZolKa-OS" target="_blank">GitHub</a>
+      <a href="https://discord.gg/HtSVxA2Grn" target="_blank">Discord</a>
+    </div>
+  </footer>
+
+  <script>
+    async function loadProjects() {
+      const grid = document.getElementById('projects-grid');
+      try {
+        const res = await fetch('https://api.github.com/orgs/ZolKa-OS/repos?sort=updated&per_page=30');
+        const repos = await res.json();
+        if (!Array.isArray(repos) || repos.length === 0) {
+          grid.innerHTML = '<p class="loading">Aucun projet public pour l\'instant.</p>';
+          return;
+        }
+        grid.innerHTML = repos.map(r => `
+          <a href="${r.html_url}" target="_blank" class="project-card reveal">
+            <h3>${r.name}</h3>
+            <p>${r.description || 'Pas de description.'}</p>
+            <div class="project-meta">
+              <span>⭐ ${r.stargazers_count}</span>
+              <span>🍴 ${r.forks_count}</span>
+              ${r.language ? `<span>• ${r.language}</span>` : ''}
+            </div>
+          </a>
+        `).join('');
+        // Re-observer les nouvelles cartes
+        document.querySelectorAll('.reveal:not(.visible)').forEach(el => revealObserver.observe(el));
+      } catch {
+        grid.innerHTML = '<p class="loading">Impossible de charger les projets.</p>';
+      }
+    }
+    loadProjects();
+  </script>
+  <script src="assets/main.js"></script>
+</body>
+</html>

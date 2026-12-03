@@ -46,7 +46,7 @@
           return;
         }
         grid.innerHTML = repos.map(r => `
-          <a href="${r.html_url}" target="_blank" class="project-card reveal">
+          <a href="${r.html_url}" target="_blank" class="project-card">
             <h3>${r.name}</h3>
             <p>${r.description || 'Pas de description.'}</p>
             <div class="project-meta">
